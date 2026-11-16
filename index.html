@@ -1,369 +1,1176 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SMC AI Intelligence Report</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMC AI Visibility Report</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F7F6F2; color: #2C2C2A; line-height: 1.5; }
-header { background: #fff; border-bottom: 1px solid #D3D1C7; padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       background: #f7f6f2; color: #2c2c2a; line-height: 1.5; }
+header { background: #fff; border-bottom: 1px solid #d3d1c7; padding: 1.25rem 2rem;
+         display: flex; justify-content: space-between; align-items: center;
+         flex-wrap: wrap; gap: 0.75rem; }
 header h1 { font-size: 18px; font-weight: 600; }
 header p { font-size: 12px; color: #888780; margin-top: 2px; }
 .badges { display: flex; gap: 6px; flex-wrap: wrap; }
 .badge { font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px; white-space: nowrap; }
-.badge-visby { background: #EDE9F6; color: #4A2D8F; }
-.badge-moz { background: #E6F1FB; color: #185FA5; }
-.badge-ga4 { background: #E1F5EE; color: #0F6E56; }
-.badge-ser { background: #E3F4F8; color: #0B6478; }
-.badge-d4s { background: #FDEBE4; color: #9A3412; }
+.badge-d4s { background: #fdebe4; color: #9a3412; }
+.badge-ser { background: #e3f4f8; color: #0b6478; }
+.badge-moz { background: #f0e9fb; color: #4a2d8f; }
+.src-moz { background: #f0e9fb; color: #4a2d8f; }
+.src-sys { background: #e6f1fb; color: #185fa5; }
+.src-mg { background: #f0e9fb; color: #4a2d8f; }
+.chart-wrap.tall { height: 420px; }
+.disc { font-size: 11px; color: #57564f; }
+.table-pad { padding: 0.9rem 1rem; font-size: 12px; line-height: 1.7; }
+.badge-sys { background: #e6f1fb; color: #185fa5; }
+.badge-warn { background: #faeeda; color: #854f0b; }
 main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
-.section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #888780; margin-bottom: 0.75rem; margin-top: 2rem; }
-.src { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; text-transform: none; letter-spacing: 0; }
-.src-visby { background: #EDE9F6; color: #4A2D8F; }
-.src-moz { background: #E6F1FB; color: #185FA5; }
-.src-ga4 { background: #E1F5EE; color: #0F6E56; }
-.src-ser { background: #E3F4F8; color: #0B6478; }
-.src-d4s { background: #FDEBE4; color: #9A3412; }
-.yes { color: #0F6E56; font-weight: 600; } .no { color: #A32D2D; font-weight: 600; }
-.card { background: #fff; border-radius: 10px; border: 1px solid #D3D1C7; padding: 1.1rem 1.25rem; }
+.section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+                 text-transform: uppercase; color: #888780; margin-bottom: 0.75rem; margin-top: 2rem; }
+.card { background: #fff; border-radius: 10px; border: 1px solid #d3d1c7; padding: 1.1rem 1.25rem; }
+.good-bar { background: #e1f5ee; border-left: 3px solid #1baf7a; padding: 0.7rem 1rem;
+            font-size: 12px; color: #0f6e56; margin-bottom: 1rem; line-height: 1.5;
+            border-radius: 0 6px 6px 0; }
+.note-bar { background: #faeeda; border-left: 3px solid #eda100; padding: 0.7rem 1rem;
+            font-size: 12px; color: #854f0b; margin-bottom: 1rem; line-height: 1.5;
+            border-radius: 0 6px 6px 0; }
+.info-bar { background: #e6f1fb; border-left: 3px solid #2a78d6; padding: 0.7rem 1rem;
+            font-size: 12px; color: #185fa5; margin-bottom: 1rem; line-height: 1.5;
+            border-radius: 0 6px 6px 0; }
+.bad-bar { background: #fdeceb; border-left: 3px solid #a32d2d; padding: 0.7rem 1rem;
+           font-size: 12px; color: #a32d2d; margin-bottom: 1rem; line-height: 1.5;
+           border-radius: 0 6px 6px 0; }
+.wow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 12px; margin-bottom: 1.5rem; }
+.wow-engine { font-size: 10px; font-weight: 600; text-transform: uppercase;
+              letter-spacing: 0.07em; color: #888780; margin-bottom: 6px; }
+.wow-val { font-size: 26px; font-weight: 600; color: #2c2c2a; line-height: 1;
+           letter-spacing: -0.02em; }
+.wow-sub { font-size: 12px; color: #888780; margin-top: 6px; }
 .chart-block { margin-bottom: 1.5rem; }
-.chart-card { background: #fff; border-radius: 10px 10px 0 0; border: 1px solid #D3D1C7; padding: 1.5rem; }
-.chart-head { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
-.chart-title { font-size: 14px; font-weight: 600; color: #2C2C2A; }
+.chart-card { background: #fff; border-radius: 10px 10px 0 0; border: 1px solid #d3d1c7;
+              padding: 1.5rem; }
+.chart-head { display: flex; align-items: flex-start; justify-content: space-between;
+              flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+.chart-title { font-size: 14px; font-weight: 600; color: #2c2c2a; }
 .chart-sub { font-size: 12px; color: #888780; margin-top: 2px; }
-.legend { display: flex; gap: 12px; flex-wrap: wrap; }
-.li { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #5F5E5A; }
-.ld { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.src { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px;
+       margin-left: 6px; vertical-align: middle; }
+.src-d4s { background: #fdebe4; color: #9a3412; }
 .chart-wrap { position: relative; height: 260px; }
 .actions-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.action-box { padding: 1rem 1.25rem; border: 1px solid #D3D1C7; border-top: none; border-right: none; }
-.action-box:last-child { border-right: 1px solid #D3D1C7; border-radius: 0 0 10px 0; }
+.action-box { padding: 1rem 1.25rem; border-bottom: 1px solid #d3d1c7; border-left: 1px solid #d3d1c7;
+              border-top: none; border-right: none; }
+.action-box:last-child { border-right: 1px solid #d3d1c7; border-radius: 0 0 10px 0; }
 .action-box:first-child { border-radius: 0 0 0 10px; }
-.action-box:only-child { border-radius: 0 0 10px 10px; }
-.action-box.blue { background: #E6F1FB; } .action-box.amber { background: #FAEEDA; }
-.action-box.green { background: #E1F5EE; } .action-box.purple { background: #EDE9F6; }
-.action-box .al { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
-.action-box.blue .al { color: #185FA5; } .action-box.amber .al { color: #854F0B; }
-.action-box.green .al { color: #0F6E56; } .action-box.purple .al { color: #4A2D8F; }
+.action-box.blue { background: #e6f1fb; }
+.action-box.amber { background: #faeeda; }
+.action-box.green { background: #e1f5ee; }
+.action-box .al { font-size: 11px; font-weight: 600; text-transform: uppercase;
+                  letter-spacing: 0.06em; margin-bottom: 5px; }
+.action-box.blue .al { color: #185fa5; }
+.action-box.amber .al { color: #854f0b; }
+.action-box.green .al { color: #0f6e56; }
 .action-box .ab { font-size: 12px; line-height: 1.55; }
-.action-box.blue .ab { color: #1a4f8a; } .action-box.amber .ab { color: #6b3f08; }
-.action-box.green .ab { color: #0a4d3a; } .action-box.purple .ab { color: #3a2070; }
-.standalone .action-box { border-top: 1px solid #D3D1C7; }
-.standalone .action-box:first-child { border-radius: 10px 0 0 10px; }
-.standalone .action-box:last-child { border-radius: 0 10px 10px 0; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #888780; padding: 0.6rem 1rem; border-bottom: 1px solid #D3D1C7; background: #F1EFE8; }
-td { padding: 0.7rem 1rem; border-bottom: 1px solid #F1EFE8; color: #444441; vertical-align: middle; }
-td.num, th.num { text-align: right; }
-tr.highlight td { background: #E1F5EE; }
-.pct-high { color: #0F6E56; font-weight: 600; }
-.pct-mid { color: #854F0B; font-weight: 500; }
-.pct-low { color: #888780; }
-.pct-zero { color: #A32D2D; font-weight: 600; }
-.chg-up { color: #0F6E56; font-size: 11px; }
-.chg-dn { color: #854F0B; font-size: 11px; }
-.chg-flat { color: #888780; font-size: 11px; }
-.sent-pos { font-size: 11px; background: #E1F5EE; color: #0F6E56; padding: 2px 8px; border-radius: 20px; display: inline-block; }
-.sent-mix { font-size: 11px; background: #FAEEDA; color: #854F0B; padding: 2px 8px; border-radius: 20px; display: inline-block; }
-.good-bar { background: #E1F5EE; border-left: 3px solid #1baf7a; padding: 0.7rem 1rem; font-size: 12px; color: #0F6E56; margin-bottom: 1rem; line-height: 1.5; border-radius: 0 6px 6px 0; }
-.note-bar { background: #FAEEDA; border-left: 3px solid #eda100; padding: 0.7rem 1rem; font-size: 12px; color: #854F0B; margin-bottom: 1rem; line-height: 1.5; border-radius: 0 6px 6px 0; }
-.info-bar { background: #E6F1FB; border-left: 3px solid #2a78d6; padding: 0.7rem 1rem; font-size: 12px; color: #185FA5; margin-bottom: 1rem; line-height: 1.5; border-radius: 0 6px 6px 0; }
-.table-card { background: #fff; border-radius: 10px; border: 1px solid #D3D1C7; overflow: hidden; margin-bottom: 1.5rem; }
+.action-box.blue .ab { color: #1a4f8a; }
+.action-box.amber .ab { color: #6b3f08; }
+.action-box.green .ab { color: #0a4d3a; }
+.table-card { background: #fff; border-radius: 10px; border: 1px solid #d3d1c7;
+              overflow: hidden; margin-bottom: 1.5rem; }
 .table-card.attached { border-radius: 10px 10px 0 0; margin-bottom: 0; }
 .table-scroll { overflow-x: auto; }
-.table-foot { padding: 0.75rem 1rem; font-size: 11px; color: #888780; border-top: 1px solid #F1EFE8; line-height: 1.5; }
-.wow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
-.wow-engine { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #888780; margin-bottom: 6px; }
-.wow-val { font-size: 26px; font-weight: 600; color: #2C2C2A; line-height: 1; letter-spacing: -0.02em; }
-.wow-sub { font-size: 12px; color: #888780; margin-top: 6px; }
-.wup { color: #0F6E56; font-size: 12px; font-weight: 500; margin-top: 5px; }
-.wdn { color: #854F0B; font-size: 12px; font-weight: 500; margin-top: 5px; }
-.wflat { color: #888780; font-size: 12px; margin-top: 5px; }
-.rank { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin-top: 8px; }
-.rank-1 { background: #E1F5EE; color: #0F6E56; }
-.rank-2 { background: #FAEEDA; color: #854F0B; }
-.rank-stale { background: #F1EFE8; color: #888780; }
-.score-ring-wrap { display: flex; flex-direction: column; align-items: center; padding: 1rem 0.5rem; }
-.score-ring { position: relative; width: 80px; height: 80px; margin-bottom: 6px; }
-.score-ring canvas { position: absolute; top: 0; left: 0; }
-.score-num { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 22px; font-weight: 700; }
-.score-green { color: #0F6E56; } .score-amber { color: #854F0B; } .score-red { color: #A32D2D; }
-.score-lbl { font-size: 11px; color: #888780; text-align: center; }
-.rings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1rem; }
-.traffic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 1rem; }
-footer { text-align: center; font-size: 11px; color: #888780; padding: 2rem 1rem; border-top: 1px solid #D3D1C7; margin-top: 2rem; }
+.table-foot { padding: 0.75rem 1rem; font-size: 11px; color: #888780;
+              border-top: 1px solid #f1efe8; line-height: 1.5; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+     text-transform: uppercase; color: #888780; padding: 0.6rem 1rem;
+     border-bottom: 1px solid #d3d1c7; background: #f1efe8; }
+td { padding: 0.7rem 1rem; border-bottom: 1px solid #f1efe8; color: #444441;
+     vertical-align: middle; }
+td.num, th.num { text-align: right; }
+tr.highlight td { background: #e1f5ee; }
+tr.dim td { color: #888780; }
+.pct-high { color: #0f6e56; font-weight: 600; }
+.pct-mid { color: #854f0b; font-weight: 500; }
+.pct-low { color: #888780; }
+.pct-zero { color: #a32d2d; font-weight: 600; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid #d3d1c7; margin-bottom: 1.5rem; }
+.tab { background: none; border: none; font-family: inherit; font-size: 13px; font-weight: 600;
+       color: #888780; padding: 0.6rem 1rem; cursor: pointer; border-bottom: 2px solid transparent;
+       margin-bottom: -1px; }
+.tab.on { color: #2c2c2a; border-bottom-color: #2a78d6; }
+.panel { display: none; }
+.panel.on { display: block; }
+.bar { height: 6px; background: #eb6834; border-radius: 3px; display: inline-block;
+       vertical-align: middle; min-width: 2px; }
+footer { text-align: center; font-size: 11px; color: #888780; padding: 2rem 1rem;
+         border-top: 1px solid #d3d1c7; margin-top: 2rem; line-height: 1.8; }
 @media (max-width: 680px) {
   header { padding: 1rem; } main { padding: 1rem; }
   .actions-row { grid-template-columns: 1fr; }
-  .action-box, .action-box:first-child, .action-box:last-child { border-radius: 0; border-right: 1px solid #D3D1C7; }
+  .action-box, .action-box:first-child, .action-box:last-child { border-radius: 0;
+    border-right: 1px solid #d3d1c7; }
   .action-box:last-child { border-radius: 0 0 10px 10px; }
-  .standalone .action-box:first-child { border-radius: 10px 10px 0 0; }
-  .standalone .action-box + .action-box { border-top: none; }
-  .rings { grid-template-columns: repeat(2, 1fr); }
 }
-</style>
-<style>
-/* --- SE Ranking palette (Mike, Nov 2026) ------------------------------- */
-:root {
-  --sr-blue:   #2F80ED;
-  --sr-orange: #F2994A;
-  --sr-yellow: #F2C94C;
-  --sr-green:  #34A853;
-  --sr-red:    #DC2626;
-  --sr-ink:    #111827;
-  --sr-ink-2:  #6B7280;
-  --sr-line:   #E5E7EB;
-  --sr-canvas: #F7F8FA;
-  --sr-tint-blue:   #EFF6FF;
-  --sr-tint-green:  #ECFDF3;
-  --sr-tint-peach:  #FFF4E5;
-  --sr-tint-red:    #FEF2F2;
-}
-body { background: var(--sr-canvas); color: var(--sr-ink); }
-.card, .chart-card, .table-card { background:#fff; border-color: var(--sr-line); }
-.section-label { color: var(--sr-ink-2); }
-.wow-val { color: var(--sr-ink); }
-.wow-engine { color: var(--sr-ink-2); }
-.wow-sub { color: var(--sr-ink-2); }
-thead th { color: var(--sr-ink-2); border-bottom-color: var(--sr-line); }
-tbody td { border-bottom-color: var(--sr-line); }
-.chg-up { color: #2E7D32; }
-.chg-dn { color: #C2410C; }
-.chg-flat { color: var(--sr-ink-2); }
-.badge, .badge-moz, .badge-src, .badge-sys {
-  background: var(--sr-tint-blue); color: #1D4ED8; border: none;
-}
-footer { color: var(--sr-ink-2); border-top-color: var(--sr-line); }
-
-/* --- narrative insight box (left accent bar, tinted, SE Ranking style) -- */
-.insight {
-  background: var(--sr-tint-blue);
-  border-left: 4px solid var(--sr-blue);
-  border-radius: 6px;
-  padding: 14px 18px;
-  margin: 0 0 1.5rem 0;
-}
-.insight p { margin: 0 0 8px 0; font-size: 13.5px; line-height: 1.65; color: #374151; }
-.insight p:last-child { margin-bottom: 0; }
-.insight strong { color: var(--sr-ink); }
-</style>
-
-</head>
+</style></head>
 <body>
-
 <header>
   <div>
-    <h1>SMC AI Intelligence Report</h1>
-    <p>smcsc.edu &middot; Week of Nov 9, 2026 &middot; 74 tracked questions
-    &middot; 222 AI answers reviewed</p>
+    <h1>SMC AI Visibility Report</h1>
+    <p>smcsc.edu &middot; Run 2026-11-16 &middot; 125 responses
+       &middot; Sources: DataForSEO LLM Scraper + SE Ranking</p>
   </div>
   <div class="badges">
-    <span class="badge badge-moz">Moz AI Visibility</span>
-    <span class="badge badge-src">ChatGPT</span><span class="badge badge-src">Gemini</span><span class="badge badge-src">Google AI Mode</span>
-    <span class="badge badge-sys">3 engines</span>
+    <span class="badge badge-d4s">DataForSEO</span>
+    <span class="badge badge-ser">SE Ranking</span>
+    <span class="badge badge-sys">3 surfaces</span>
+    <span class="badge badge-moz">Moz 2026-11-16</span>
+    <span class="badge badge-sys">Visby 2026-10-26</span>
+    <span class="badge badge-moz">Mangools 2026-11-10</span>
+    <span class="badge badge-warn">1 failed</span>
+    <a href="index.html" style="text-decoration:none" title="Full AI Intelligence Report: Moz, GA4, Visby"><span class="badge badge-sys">&larr; Intelligence Report</span></a>
   </div>
 </header>
 
 <main>
-
-<section>
-  <p class="section-label">Where we stand</p>
   
-    <div class="wow-grid" style="grid-template-columns:repeat(2,1fr)">
-      <div class="card"><div class="wow-engine">Named SMC</div>
-        <div class="wow-val">50.9%</div>
-        <div class="wow-sub">113 of 222 answers</div></div>
-      <div class="card"><div class="wow-engine">Questions we appear on</div>
-        <div class="wow-val">44 / 74</div>
-        <div class="wow-sub">named by at least one engine</div></div>
-      <div class="card"><div class="wow-engine">Links to smcsc.edu</div>
-        <div class="wow-val">420</div>
-        <div class="wow-sub">across all answers</div></div>
-      <div class="card"><div class="wow-engine">Our questions we never win</div>
-        <div class="wow-val">14</div>
-        <div class="wow-sub">the working list &middot; 16 further questions are competitor-branded</div></div>
-    </div><div class="insight"><p class="lede">SMC is named on <strong>44 of 74 questions</strong> in at least one engine, but the engines disagree: Gemini 59.5%, ChatGPT 50.0%, Google AI Mode 43.2%. <strong>30</strong> questions are missed by every engine, but only <strong>14</strong> of those are ours to win &mdash; the other 16 name a competitor directly, so SMC appearing there would be the surprise. The 14 are the working list: no amount of engine-specific tuning fixes them. Worth noting: every question any engine names SMC on is also named by Gemini &mdash; Gemini's 44 questions are the full set, so it is the most generous of the three.</p><p class="lede">But being <em>named</em> and being <em>linked</em> are different things. ChatGPT links to smcsc.edu 213 times; Gemini links to it <strong>6</strong> times. (Google AI Mode sits at 201.) A mention without a link sends you no traffic.</p></div>
-</section>
+  
 
-<section>
-  <p class="section-label">Engine by engine</p>
-  <p class="section-note">Change arrows compare against 2026-11-01.</p>
-  <div class="table-card"><div class="table-scroll">
-  <table>
-    <thead><tr>
-      <th>Engine</th><th>Named SMC</th><th>Mention rate</th><th>Questions change</th>
-      <th>Cited first</th><th>Links to smcsc.edu</th><th>Links change</th><th>Answers with a link</th>
-    </tr></thead>
-    <tbody><tr>
-          <td><span class="dot" style="background:#2F80ED"></span>ChatGPT</td>
-          <td>37 of 74</td>
-          <td><strong>50.0%</strong></td>
-          <td><span class="chg-up">&#9650; 1</span></td>
-          <td>24</td>
-          <td>213</td><td><span class="chg-dn">-33</span></td>
-          <td>64</td>
-        </tr><tr>
-          <td><span class="dot" style="background:#F2C94C"></span>Gemini</td>
-          <td>44 of 74</td>
-          <td><strong>59.5%</strong></td>
-          <td><span class="chg-flat">no change</span></td>
-          <td>25</td>
-          <td>6</td><td><span class="chg-dn">-1</span></td>
-          <td>5</td>
-        </tr><tr>
-          <td><span class="dot" style="background:#F2994A"></span>Google AI Mode</td>
-          <td>32 of 74</td>
-          <td><strong>43.2%</strong></td>
-          <td><span class="chg-up">&#9650; 1</span></td>
-          <td>25</td>
-          <td>201</td><td><span class="chg-up">+24</span></td>
-          <td>73</td>
-        </tr></tbody>
-  </table>
-  </div></div>
-</section>
+  <div class="tabs">
+    <button class="tab on" data-tab="t1">Head to Head</button>
+    <button class="tab" data-tab="t2">Who Else Is Eating Our Terms</button>
+    <button class="tab" data-tab="t3">Moz Pro Cross-Check</button>
+    <button class="tab" data-tab="t4">Visby Deep Sample</button>
+    <button class="tab" data-tab="t5">Unbranded Discovery</button>
+  </div>
 
-<section>
-  <p class="section-label">The picture</p>
-  <div class="chart-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:1.5rem">
-    <div class="chart-card" style="border-radius:10px;padding:1.1rem 1.25rem">
-      <div class="chart-title">SMC named, by engine <span class="src">of 74 questions</span></div>
-      <div style="height:220px;margin-top:10px"><canvas id="cMentions"></canvas></div>
+  <div class="panel on" id="t1">
+    <p class="section-label">At a glance</p>
+    <div class="wow-grid">
+      <div class="card"><div class="wow-engine">SMC mention rate</div>
+        <div class="wow-val pct-high">78.6%</div>
+        <div class="wow-sub">33 of 42 responses</div></div>
+      <div class="card"><div class="wow-engine">Spartanburg Community College</div>
+        <div class="wow-val">21.4%</div>
+        <div class="wow-sub">9 of 42 responses</div></div>
+      <div class="card"><div class="wow-engine">USC Upstate</div>
+        <div class="wow-val">33.3%</div>
+        <div class="wow-sub">14 of 42 responses</div></div>
+      <div class="card"><div class="wow-engine">Responses collected</div>
+        <div class="wow-val">125</div>
+        <div class="wow-sub">1 failed</div></div></div>
+
+    <p class="section-label">Mention rate by surface</p>
+    <div class="chart-block">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">Mention rate by surface
+            <span class="src src-d4s">DataForSEO</span></div>
+            <div class="chart-sub">Share of responses naming each institution, pooled across samples</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="h2hChart"></canvas></div>
+      </div>
+      <div class="table-card attached">
+        <div class="table-scroll">
+        <table><thead><tr><th>Surface</th><th>Entity</th><th class="num">Mention rate</th>
+          <th class="num">Mentions</th><th class="num">Citation rate</th>
+          <th class="num">Citations</th></tr></thead>
+          <tbody>
+          <tr class="highlight"><td>chatgpt</td><td>Spartanburg Methodist College</td>
+            <td class="num pct-high">78.6%</td>
+            <td class="num">33/42</td>
+            <td class="num">81.0%</td>
+            <td class="num">34/42</td></tr>
+          <tr class=""><td>chatgpt</td><td>Spartanburg Community College</td>
+            <td class="num pct-low">21.4%</td>
+            <td class="num">9/42</td>
+            <td class="num">40.5%</td>
+            <td class="num">17/42</td></tr>
+          <tr class=""><td>chatgpt</td><td>USC Upstate</td>
+            <td class="num pct-mid">33.3%</td>
+            <td class="num">14/42</td>
+            <td class="num">45.2%</td>
+            <td class="num">19/42</td></tr>
+          <tr class="highlight"><td>claude</td><td>Spartanburg Methodist College</td>
+            <td class="num pct-high">78.6%</td>
+            <td class="num">33/42</td>
+            <td class="num">78.6%</td>
+            <td class="num">33/42</td></tr>
+          <tr class=""><td>claude</td><td>Spartanburg Community College</td>
+            <td class="num pct-low">28.6%</td>
+            <td class="num">12/42</td>
+            <td class="num">9.5%</td>
+            <td class="num">4/42</td></tr>
+          <tr class=""><td>claude</td><td>USC Upstate</td>
+            <td class="num pct-low">28.6%</td>
+            <td class="num">12/42</td>
+            <td class="num">7.1%</td>
+            <td class="num">3/42</td></tr>
+          <tr class="highlight"><td>gemini</td><td>Spartanburg Methodist College</td>
+            <td class="num pct-mid">68.3%</td>
+            <td class="num">28/41</td>
+            <td class="num">75.6%</td>
+            <td class="num">31/41</td></tr>
+          <tr class=""><td>gemini</td><td>Spartanburg Community College</td>
+            <td class="num pct-low">29.3%</td>
+            <td class="num">12/41</td>
+            <td class="num">17.1%</td>
+            <td class="num">7/41</td></tr>
+          <tr class=""><td>gemini</td><td>USC Upstate</td>
+            <td class="num pct-mid">31.7%</td>
+            <td class="num">13/41</td>
+            <td class="num">26.8%</td>
+            <td class="num">11/41</td></tr></tbody></table>
+        </div>
+        <div class="table-foot">Citation rate = share of responses where a source URL from that
+          institution's domain was cited. SMC row highlighted.</div>
+      </div>
     </div>
-    <div class="chart-card" style="border-radius:10px;padding:1.1rem 1.25rem">
-      <div class="chart-title">Links to smcsc.edu, by engine</div>
-      <div style="height:220px;margin-top:10px"><canvas id="cCites"></canvas></div>
+
+    <p class="section-label">Per prompt resolution</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th>Prompt</th><th>Tier</th><th>Surface</th>
+        <th class="num">SMC</th><th class="num">SCC</th><th class="num">USC Upstate</th></tr></thead>
+        <tbody>
+          <tr class=""><td>brand_bams</td><td>branded</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_online</td><td>branded</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_scholarship</td><td>branded</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_transfer</td><td>branded</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>cmp_converse</td><td>comparison</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>cmp_scc</td><td>comparison</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">3/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class=""><td>cmp_transfer_agreements</td><td>comparison</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">3/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class=""><td>cmp_upstate</td><td>comparison</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class=""><td>cmp_wofford</td><td>comparison</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>unb_firstgen</td><td>unbranded_rewritten</td><td>chatgpt</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>unb_cj_associate</td><td>unbranded_rewritten</td><td>chatgpt</td>
+            <td class="num pct-mid">2/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>unb_adult_completion</td><td>unbranded_rewritten</td><td>chatgpt</td>
+            <td class="num pct-mid">1/3</td>
+            <td class="num">0/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class="dim"><td>unb_scholarship</td><td>unbranded_rewritten</td><td>chatgpt</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">3/3</td>
+            <td class="num">2/3</td></tr>
+          <tr class="dim"><td>unb_transfer_online</td><td>unbranded_rewritten</td><td>chatgpt</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_bams</td><td>branded</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_online</td><td>branded</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_scholarship</td><td>branded</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_transfer</td><td>branded</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>cmp_converse</td><td>comparison</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">1/3</td></tr>
+          <tr class=""><td>cmp_scc</td><td>comparison</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">3/3</td>
+            <td class="num">2/3</td></tr>
+          <tr class=""><td>cmp_transfer_agreements</td><td>comparison</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">3/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class=""><td>cmp_upstate</td><td>comparison</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class=""><td>cmp_wofford</td><td>comparison</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>unb_cj_associate</td><td>unbranded_rewritten</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>unb_firstgen</td><td>unbranded_rewritten</td><td>claude</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">3/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class="dim"><td>unb_adult_completion</td><td>unbranded_rewritten</td><td>claude</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class="dim"><td>unb_scholarship</td><td>unbranded_rewritten</td><td>claude</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">3/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class="dim"><td>unb_transfer_online</td><td>unbranded_rewritten</td><td>claude</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_bams</td><td>branded</td><td>gemini</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_online</td><td>branded</td><td>gemini</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_scholarship</td><td>branded</td><td>gemini</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>brand_transfer</td><td>branded</td><td>gemini</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>cmp_converse</td><td>comparison</td><td>gemini</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class=""><td>cmp_scc</td><td>comparison</td><td>gemini</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">3/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class=""><td>cmp_transfer_agreements</td><td>comparison</td><td>gemini</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">3/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class=""><td>cmp_upstate</td><td>comparison</td><td>gemini</td>
+            <td class="num pct-high">3/3</td>
+            <td class="num">0/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class=""><td>cmp_wofford</td><td>comparison</td><td>gemini</td>
+            <td class="num pct-high">2/2</td>
+            <td class="num">0/2</td>
+            <td class="num">0/2</td></tr>
+          <tr class=""><td>unb_firstgen</td><td>unbranded_rewritten</td><td>gemini</td>
+            <td class="num pct-mid">2/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class="dim"><td>unb_adult_completion</td><td>unbranded_rewritten</td><td>gemini</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">0/3</td>
+            <td class="num">1/3</td></tr>
+          <tr class="dim"><td>unb_cj_associate</td><td>unbranded_rewritten</td><td>gemini</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">3/3</td>
+            <td class="num">0/3</td></tr>
+          <tr class="dim"><td>unb_scholarship</td><td>unbranded_rewritten</td><td>gemini</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">3/3</td>
+            <td class="num">3/3</td></tr>
+          <tr class="dim"><td>unb_transfer_online</td><td>unbranded_rewritten</td><td>gemini</td>
+            <td class="num pct-zero">0/3</td>
+            <td class="num">0/3</td>
+            <td class="num">0/3</td></tr></tbody></table>
+      </div>
+      <div class="table-foot">Counts are named-in-N-samples. Greyed rows scored zero on every sample.</div>
     </div>
-    <div class="chart-card" style="border-radius:10px;padding:1.1rem 1.25rem">
-      <div class="chart-title">Where the 30 misses come from</div>
-      <div style="height:220px;margin-top:10px"><canvas id="cMiss"></canvas></div>
+
+    <p class="section-label">Trend</p>
+    <div class="chart-block">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">SMC mention rate over time</div>
+            <div class="chart-sub">One point per collection run &mdash; the line matters more than any reading</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="histChart"></canvas></div>
+      </div>
     </div>
-    <div class="chart-card" style="border-radius:10px;padding:1.1rem 1.25rem">
-      <div class="chart-title">Competitor presence in AI answers</div>
-      <div style="height:220px;margin-top:10px"><canvas id="cComp"></canvas></div>
+
+    <div class="actions-row">
+      <div class="action-box green">
+        <div class="al">What is working</div>
+        <div class="ab">Branded and comparison prompts surface SMC almost every time. The Full
+          Tuition Scholarship page and the academic catalog PDF are doing real work.</div>
+      </div>
+      <div class="action-box amber">
+        <div class="al">The one gap</div>
+        <div class="ab">Unbranded scholarship prompts &mdash; where a student never types
+          "Spartanburg Methodist" &mdash; are where competitors take the answer outright.</div>
+      </div>
+      <div class="action-box blue">
+        <div class="al">Method</div>
+        <div class="ab">Fixed prompt set &times; repeated samples per prompt per surface. Entity
+          matching on answer prose and citation hosts. Raw responses retained for re-scoring.</div>
+      </div>
     </div>
   </div>
-</section>
 
-<section>
-  <p class="section-label">The 14 questions we should win and don't</p>
-  <p class="section-note">Same questions missing in every engine. Each one is a page we either
-  don't have or haven't made answerable. The Wofford questions are in the tracked set because
-  they were part of the original prompt list — we are not expected to appear on them, and they
-  are kept only so the 74-question total stays comparable week to week.</p>
-  <div class="wow-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card">
-          <div class="wow-engine">Associate degrees <span class="rank">10</span></div>
-          <ul style="margin:8px 0 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:#2C2C2A"><li>Are online associate degree programs available?</li><li>Can i transfer credits from an associate degree program?</li><li>How do i apply for an associate degree program?</li><li>How long does it take to complete an associate degree?</li><li>What are the benefits of an associate degree?</li><li>What career options are available with an associate degree?</li><li>What is an associate degree?</li><li>What is the typical cost of an associate degree?</li><li>What majors are available for an associate degree?</li><li>What support services are offered to associate degree students?</li></ul>
-        </div><div class="card">
-          <div class="wow-engine">Online & admissions <span class="rank">4</span></div>
-          <ul style="margin:8px 0 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:#2C2C2A"><li>How long does it take to complete a bachelor's degree?</li><li>What are the admission requirements for online colleges here?</li><li>What documents are needed for online college applications?</li><li>What is the graduation rate for online students in spartanburg?</li></ul>
-        </div></div>
-</section>
+  <div class="panel" id="t2">
+    <p class="section-label">Who takes the answer when SMC is absent</p>
+    <div class="info-bar">Of 125 scored responses, how often each entity appears in a response
+      where SMC does <strong>not</strong> appear. This is the set of institutions absorbing the
+      traffic we are not getting.</div>
+    <div class="chart-block">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">Top term thieves
+            <span class="src src-d4s">DataForSEO</span></div>
+            <div class="chart-sub">Count of SMC-absent responses naming each institution</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="thiefChart"></canvas></div>
+      </div>
+      <div class="table-card attached">
+        <div class="table-scroll">
+        <table><thead><tr><th>Entity</th><th></th><th class="num">Theft count</th>
+          <th class="num">Theft rate</th></tr></thead>
+          <tbody>
+          <tr><td>North Greenville University</td>
+            <td><span class="bar" style="width:38.4%"></span></td>
+            <td class="num">12/125</td>
+            <td class="num pct-low">9.6%</td></tr>
+          <tr><td>Spartanburg Community College</td>
+            <td><span class="bar" style="width:38.4%"></span></td>
+            <td class="num">12/125</td>
+            <td class="num pct-low">9.6%</td></tr>
+          <tr><td>Anderson University</td>
+            <td><span class="bar" style="width:35.2%"></span></td>
+            <td class="num">11/125</td>
+            <td class="num pct-low">8.8%</td></tr>
+          <tr><td>Greenville Technical College</td>
+            <td><span class="bar" style="width:35.2%"></span></td>
+            <td class="num">11/125</td>
+            <td class="num pct-low">8.8%</td></tr>
+          <tr><td>USC Upstate</td>
+            <td><span class="bar" style="width:35.2%"></span></td>
+            <td class="num">11/125</td>
+            <td class="num pct-low">8.8%</td></tr>
+          <tr><td>Clemson University</td>
+            <td><span class="bar" style="width:32.0%"></span></td>
+            <td class="num">10/125</td>
+            <td class="num pct-low">8.0%</td></tr>
+          <tr><td>Furman University</td>
+            <td><span class="bar" style="width:25.6%"></span></td>
+            <td class="num">8/125</td>
+            <td class="num pct-low">6.4%</td></tr>
+          <tr><td>Limestone University</td>
+            <td><span class="bar" style="width:19.2%"></span></td>
+            <td class="num">6/125</td>
+            <td class="num pct-low">4.8%</td></tr>
+          <tr><td>Trident Technical College</td>
+            <td><span class="bar" style="width:19.2%"></span></td>
+            <td class="num">6/125</td>
+            <td class="num pct-low">4.8%</td></tr>
+          <tr><td>Wofford College</td>
+            <td><span class="bar" style="width:19.2%"></span></td>
+            <td class="num">6/125</td>
+            <td class="num pct-low">4.8%</td></tr>
+          <tr><td>Converse University</td>
+            <td><span class="bar" style="width:16.0%"></span></td>
+            <td class="num">5/125</td>
+            <td class="num pct-low">4.0%</td></tr>
+          <tr><td>Midlands Technical College</td>
+            <td><span class="bar" style="width:9.6%"></span></td>
+            <td class="num">3/125</td>
+            <td class="num pct-low">2.4%</td></tr>
+          <tr><td>Newberry College</td>
+            <td><span class="bar" style="width:9.6%"></span></td>
+            <td class="num">3/125</td>
+            <td class="num pct-low">2.4%</td></tr>
+          <tr><td>Piedmont Technical College</td>
+            <td><span class="bar" style="width:9.6%"></span></td>
+            <td class="num">3/125</td>
+            <td class="num pct-low">2.4%</td></tr>
+          <tr><td>Presbyterian College</td>
+            <td><span class="bar" style="width:0.0%"></span></td>
+            <td class="num">0/125</td>
+            <td class="num pct-zero">0.0%</td></tr></tbody></table>
+        </div>
+        <div class="table-foot">Theft rate = share of SMC-absent responses naming that entity.</div>
+      </div>
+    </div>
 
-<section>
-  <p class="section-label">Who else the AI answers name</p>
-  <div class="table-card"><div class="table-scroll">
-  <table>
-    <thead><tr><th>Competitor</th><th>Appears in</th><th>Share of all answers</th>
-    <th>Named when SMC is not</th><th>Share of SMC's misses</th></tr></thead>
-    <tbody><tr><td>Spartanburg Community College</td><td>98 of 222</td>
-          <td>44.1%</td>
-          <td><strong>53</strong> of 109</td>
-          <td><strong>48.6%</strong></td></tr><tr><td>USC Upstate</td><td>62 of 222</td>
-          <td>27.9%</td>
-          <td><strong>20</strong> of 109</td>
-          <td><strong>18.3%</strong></td></tr></tbody>
-  </table>
-  </div></div>
-  <p class="section-note">Across 222 answers from 3 engines.
-  Two columns matter here: how often a competitor appears at all, and how often it appears on the
-  109 answers where SMC is missing entirely &mdash; that second number is the real
-  lost-ground figure. USC Upstate and Spartanburg Community College only, per the current
-  competitive set.</p>
-</section>
+    <p class="section-label">Untracked domains in SMC-absent answers</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th>Domain</th><th></th><th class="num">Appearances</th>
+        <th class="num">Rate</th></tr></thead>
+        <tbody>
+          <tr><td>columbiasc.edu</td>
+            <td><span class="bar" style="width:100%"></span></td>
+            <td class="num">35/125</td>
+            <td class="num pct-low">28.0%</td></tr>
+          <tr><td>coker.edu</td>
+            <td><span class="bar" style="width:100%"></span></td>
+            <td class="num">34/125</td>
+            <td class="num pct-low">27.2%</td></tr>
+          <tr><td>che.sc.gov</td>
+            <td><span class="bar" style="width:100%"></span></td>
+            <td class="num">33/125</td>
+            <td class="num pct-low">26.4%</td></tr>
+          <tr><td>coastal.edu</td>
+            <td><span class="bar" style="width:80.0%"></span></td>
+            <td class="num">25/125</td>
+            <td class="num pct-low">20.0%</td></tr>
+          <tr><td>columbiasouthern.edu</td>
+            <td><span class="bar" style="width:76.8%"></span></td>
+            <td class="num">24/125</td>
+            <td class="num pct-low">19.2%</td></tr>
+          <tr><td>swu.edu</td>
+            <td><span class="bar" style="width:76.8%"></span></td>
+            <td class="num">24/125</td>
+            <td class="num pct-low">19.2%</td></tr>
+          <tr><td>online.winthrop.edu</td>
+            <td><span class="bar" style="width:38.4%"></span></td>
+            <td class="num">12/125</td>
+            <td class="num pct-low">9.6%</td></tr>
+          <tr><td>meetingstreetscholarshipfund.org</td>
+            <td><span class="bar" style="width:25.6%"></span></td>
+            <td class="num">8/125</td>
+            <td class="num pct-low">6.4%</td></tr>
+          <tr><td>bju.edu</td>
+            <td><span class="bar" style="width:25.6%"></span></td>
+            <td class="num">8/125</td>
+            <td class="num pct-low">6.4%</td></tr>
+          <tr><td>affordablecollegesonline.org</td>
+            <td><span class="bar" style="width:25.6%"></span></td>
+            <td class="num">8/125</td>
+            <td class="num pct-low">6.4%</td></tr>
+          <tr><td>palmettocollege.com</td>
+            <td><span class="bar" style="width:22.4%"></span></td>
+            <td class="num">7/125</td>
+            <td class="num pct-low">5.6%</td></tr>
+          <tr><td>fdtc.edu</td>
+            <td><span class="bar" style="width:22.4%"></span></td>
+            <td class="num">7/125</td>
+            <td class="num pct-low">5.6%</td></tr>
+          <tr><td>winthrop.edu</td>
+            <td><span class="bar" style="width:22.4%"></span></td>
+            <td class="num">7/125</td>
+            <td class="num pct-low">5.6%</td></tr>
+          <tr><td>citadel.edu</td>
+            <td><span class="bar" style="width:22.4%"></span></td>
+            <td class="num">7/125</td>
+            <td class="num pct-low">5.6%</td></tr>
+          <tr><td>upistudy.com</td>
+            <td><span class="bar" style="width:19.2%"></span></td>
+            <td class="num">6/125</td>
+            <td class="num pct-low">4.8%</td></tr>
+          <tr><td>charleston.edu</td>
+            <td><span class="bar" style="width:19.2%"></span></td>
+            <td class="num">6/125</td>
+            <td class="num pct-low">4.8%</td></tr>
+          <tr><td>bestaccreditedcolleges.org</td>
+            <td><span class="bar" style="width:19.2%"></span></td>
+            <td class="num">6/125</td>
+            <td class="num pct-low">4.8%</td></tr>
+          <tr><td>collegeaffordabilityguide.org</td>
+            <td><span class="bar" style="width:19.2%"></span></td>
+            <td class="num">6/125</td>
+            <td class="num pct-low">4.8%</td></tr>
+          <tr><td>sctuitiongrants.org</td>
+            <td><span class="bar" style="width:16.0%"></span></td>
+            <td class="num">5/125</td>
+            <td class="num pct-low">4.0%</td></tr>
+          <tr><td>charlestonsouthern.edu</td>
+            <td><span class="bar" style="width:16.0%"></span></td>
+            <td class="num">5/125</td>
+            <td class="num pct-low">4.0%</td></tr></tbody></table>
+      </div>
+      <div class="table-foot">Sources cited in SMC-absent answers, excluding known aggregators and
+        directories. A domain recurring here is a real competitor not yet on the tracked list.</div>
+    </div>
+  </div>
+
+  <p class="section-label">Citation landscape</p>
+  <div class="table-card">
+    <div class="table-scroll">
+    <table><thead><tr><th>Domain</th><th class="num">Citations</th>
+      <th class="num">Share</th></tr></thead>
+      <tbody>
+          <tr><td>smcsc.edu</td><td class="num">610</td>
+            <td class="num">24.9%</td></tr>
+          <tr><td>sccsc.edu</td><td class="num">100</td>
+            <td class="num">4.1%</td></tr>
+          <tr><td>wofford.edu</td><td class="num">95</td>
+            <td class="num">3.9%</td></tr>
+          <tr><td>uscupstate.edu</td><td class="num">78</td>
+            <td class="num">3.2%</td></tr>
+          <tr><td>che.sc.gov</td><td class="num">59</td>
+            <td class="num">2.4%</td></tr>
+          <tr><td>online.uscupstate.edu</td><td class="num">58</td>
+            <td class="num">2.4%</td></tr>
+          <tr><td>makebigmoves.smcsc.edu</td><td class="num">42</td>
+            <td class="num">1.7%</td></tr>
+          <tr><td>converse.edu</td><td class="num">40</td>
+            <td class="num">1.6%</td></tr>
+          <tr><td>columbiasc.edu</td><td class="num">36</td>
+            <td class="num">1.5%</td></tr>
+          <tr><td>swu.edu</td><td class="num">36</td>
+            <td class="num">1.5%</td></tr>
+          <tr><td>sc.edu</td><td class="num">35</td>
+            <td class="num">1.4%</td></tr>
+          <tr><td>coker.edu</td><td class="num">34</td>
+            <td class="num">1.4%</td></tr>
+          <tr><td>coastal.edu</td><td class="num">34</td>
+            <td class="num">1.4%</td></tr>
+          <tr><td>commonapp.org</td><td class="num">32</td>
+            <td class="num">1.3%</td></tr>
+          <tr><td>academic-catalog.uscupstate.edu</td><td class="num">32</td>
+            <td class="num">1.3%</td></tr>
+          <tr><td>collegetuitioncompare.com</td><td class="num">30</td>
+            <td class="num">1.2%</td></tr>
+          <tr><td>columbiasouthern.edu</td><td class="num">29</td>
+            <td class="num">1.2%</td></tr>
+          <tr><td>en.wikipedia.org</td><td class="num">28</td>
+            <td class="num">1.1%</td></tr>
+          <tr><td>library.smcsc.edu</td><td class="num">26</td>
+            <td class="num">1.1%</td></tr>
+          <tr><td>fdtc.edu</td><td class="num">26</td>
+            <td class="num">1.1%</td></tr></tbody></table>
+    </div>
+    <div class="table-foot">2452 total citations across the run &mdash;
+      the editorial target list: these are the pages the models are reading.</div>
+  </div>
+
+  <p class="section-label">SMC pages being cited</p>
+  <div class="table-card">
+    <div class="table-scroll">
+    <table><thead><tr><th>Path</th><th class="num">Citations</th></tr></thead>
+      <tbody>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/wp-content/uploads/SMC_Academic-Catalog-2024-20254.pdf</td>
+            <td class="num">49</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/</td>
+            <td class="num">42</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/wp-content/uploads/SMC_Academic-Catalog-2024-2025-5.pdf</td>
+            <td class="num">37</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/wp-content/uploads/SMC_Academic-Catalog-2024-2025.pdf</td>
+            <td class="num">34</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/transfer-credit-information/</td>
+            <td class="num">34</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/admissions/financial-aid/full-tuition-scholarship/</td>
+            <td class="num">26</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/admissions/financial-aid/tuition-and-fees/</td>
+            <td class="num">25</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/academics/spartanburg-methodist-college-online-degree-programs/faqs/</td>
+            <td class="num">20</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/academics/spartanburg-methodist-college-online-degree-programs/tuition/</td>
+            <td class="num">19</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/academics/degrees-programs/</td>
+            <td class="num">18</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/wp-content/uploads/BachelorHumanities_OnCampus_SMCDegreePlan_InteractiveWEBsized.pdf</td>
+            <td class="num">17</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/on-campus</td>
+            <td class="num">17</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/wp-content/uploads/Academic-Catalog-2020-2021.pdf</td>
+            <td class="num">17</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/wp-content/uploads/SMC_Academic-Catalog-2022-2023-1-3.pdf</td>
+            <td class="num">15</td></tr>
+          <tr><td style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">/wp-content/uploads/SMC_Academic-Catalog-2019-2020-1.pdf</td>
+            <td class="num">15</td></tr></tbody></table>
+    </div>
+    <div class="table-foot">Paths on smcsc.edu that AI answers are sourcing. These are working
+      &mdash; find more like them.</div>
+  </div>
+
+  <div class="panel" id="t5">
+    <p class="section-label">Mangools &mdash; unbranded category visibility
+      (as of 2026-11-10)</p>
+    
+    <div class="info-bar"><strong>The only purely unbranded view in this report.</strong>
+      Every prompt here is a discovery query with no brand signal &mdash; what a student
+      types when they have never heard of SMC. The other three tabs measure recall;
+      this one measures whether SMC exists to a newcomer. Weekly cadence, models:
+      ChatGPT, Llama 3.3 70B, Gemini 3.1 Flash Lite.</div>
+
+    <div class="chart-block">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">SMC visibility on unbranded category queries
+            <span class="src src-mg">Mangools</span></div>
+            <div class="chart-sub">52 weeks &mdash; non-zero in 24 of
+              52; last non-zero 2026-10-20</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="mgChart"></canvas></div>
+      </div>
+      <div class="table-card attached">
+        <div class="table-pad">
+          <strong>SMC ranks #30</strong> among all brands the models
+          surface on these prompts. Not displaced by SCC or USC Upstate &mdash; absent
+          entirely. The brands that own these answers are statewide publics and mid-tier
+          privates, a different competitive set than the two named competitors.
+        </div>
+      </div>
+    </div>
+
+    <p class="section-label">Tracked unbranded prompts</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th>Prompt</th><th class="num">Score</th>
+        <th class="num">Change</th><th class="num">Position</th>
+        <th class="num">Citations</th></tr></thead>
+        <tbody>
+          <tr><td>Best colleges for liberal arts education in South Carolina</td>
+            <td class="num">0.0</td><td class="num"><span class="">+0.0</span></td>
+            <td class="num">&mdash;</td>
+            <td class="num">0</td></tr>
+          <tr><td>best online colleges in south carolina</td>
+            <td class="num">0.0</td><td class="num"><span class="">+0.0</span></td>
+            <td class="num">&mdash;</td>
+            <td class="num">0</td></tr>
+          <tr><td>online business degree south carolina</td>
+            <td class="num">0.0</td><td class="num"><span class="">+0.0</span></td>
+            <td class="num">&mdash;</td>
+            <td class="num">0</td></tr>
+          <tr><td>general education degree south carolina</td>
+            <td class="num">0.0</td><td class="num"><span class="pct-zero">-58.9</span></td>
+            <td class="num">&mdash;</td>
+            <td class="num">0</td></tr>
+          <tr><td>Are there tuition-free or full tuition scholarship bachelor degree options in upstate South Carolina</td>
+            <td class="num">pending</td><td class="num">&mdash;</td>
+            <td class="num">&mdash;</td>
+            <td class="num">&mdash;</td></tr></tbody></table>
+      </div>
+      <div class="table-foot">Score is Mangools' 0&ndash;100 visibility index for SMC on
+        that prompt. "pending" means the prompt was added after the last collection.</div>
+    </div>
+
+    <p class="section-label">Who actually owns these answers</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th class="num">#</th><th>Brand</th>
+        <th class="num">Score</th><th class="num">Visibility</th>
+        <th class="num">Avg position</th><th class="num">Prompts seen</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>College Of Charleston</td>
+            <td class="num">41.5</td><td class="num">43.3</td>
+            <td class="num">5.2</td><td class="num">7</td></tr>
+          <tr><td class="num">2</td><td>Coastal Carolina University</td>
+            <td class="num">40.5</td><td class="num">43.3</td>
+            <td class="num">8.7</td><td class="num">8</td></tr>
+          <tr><td class="num">3</td><td>Winthrop University</td>
+            <td class="num">39.9</td><td class="num">43.3</td>
+            <td class="num">9.5</td><td class="num">8</td></tr>
+          <tr><td class="num">4</td><td>Anderson University</td>
+            <td class="num">36.5</td><td class="num">40.0</td>
+            <td class="num">9.4</td><td class="num">7</td></tr>
+          <tr><td class="num">5</td><td>Lander University</td>
+            <td class="num">31.9</td><td class="num">36.7</td>
+            <td class="num">11.5</td><td class="num">6</td></tr>
+          <tr><td class="num">6</td><td>North Greenville University</td>
+            <td class="num">31.3</td><td class="num">36.7</td>
+            <td class="num">12.8</td><td class="num">6</td></tr>
+          <tr><td class="num">7</td><td>Columbia College</td>
+            <td class="num">30.6</td><td class="num">33.3</td>
+            <td class="num">9.3</td><td class="num">6</td></tr>
+          <tr><td class="num">8</td><td>Wofford College</td>
+            <td class="num">30.1</td><td class="num">30.0</td>
+            <td class="num">2.7</td><td class="num">5</td></tr>
+          <tr><td class="num">9</td><td>University Of South Carolina</td>
+            <td class="num">30.0</td><td class="num">30.0</td>
+            <td class="num">3.0</td><td class="num">5</td></tr>
+          <tr><td class="num">10</td><td>Claflin University</td>
+            <td class="num">28.7</td><td class="num">33.3</td>
+            <td class="num">11.7</td><td class="num">5</td></tr></tbody></table>
+      </div>
+      <div class="table-foot">None of these are the VP's two named competitors. On
+        discovery queries the fight is with College of Charleston, Coastal Carolina,
+        Winthrop, Anderson and Lander &mdash; not SCC.</div>
+    </div>
+
+    <p class="section-label">Cited domains on these queries</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th>Domain</th><th class="num">Rank</th>
+        <th class="num">Prompts</th><th class="num">Visibility</th></tr></thead>
+        <tbody>
+          <tr class=""><td>sc.edu</td>
+            <td class="num">1</td>
+            <td class="num">8</td><td class="num">56%</td></tr>
+          <tr class=""><td>che.sc.gov</td>
+            <td class="num">2</td>
+            <td class="num">5</td><td class="num">50%</td></tr>
+          <tr class=""><td>collegefactual.com</td>
+            <td class="num">3</td>
+            <td class="num">3</td><td class="num">67%</td></tr>
+          <tr class=""><td>coastal.edu</td>
+            <td class="num">4</td>
+            <td class="num">3</td><td class="num">50%</td></tr>
+          <tr class=""><td>online.uscupstate.edu</td>
+            <td class="num">5</td>
+            <td class="num">3</td><td class="num">67%</td></tr>
+          <tr class=""><td>academicinfluence.com</td>
+            <td class="num">6</td>
+            <td class="num">2</td><td class="num">100%</td></tr>
+          <tr class=""><td>niche.com</td>
+            <td class="num">7</td>
+            <td class="num">2</td><td class="num">50%</td></tr>
+          <tr class=""><td>onlineu.com</td>
+            <td class="num">8</td>
+            <td class="num">2</td><td class="num">75%</td></tr>
+          <tr class=""><td>collegecompassguide.org</td>
+            <td class="num">9</td>
+            <td class="num">2</td><td class="num">75%</td></tr>
+          <tr class=""><td>columbiasc.edu</td>
+            <td class="num">10</td>
+            <td class="num">2</td><td class="num">50%</td></tr>
+          <tr class="highlight"><td>smcsc.edu</td>
+            <td class="num">&mdash;</td>
+            <td class="num">0</td><td class="num">0%</td></tr></tbody></table>
+      </div>
+      <div class="table-foot">The models build these answers from South Carolina's
+        higher-ed infrastructure &mdash; sc.edu and che.sc.gov lead. smcsc.edu does not
+        appear.</div>
+    </div>
+
+  </div>
+
+  <div class="panel" id="t4">
+    <p class="section-label">Visby.ai &mdash; what the models actually return
+      (as of 2026-10-26)</p>
+    
+    <div class="info-bar">Visby runs <strong>10 prompts &times;
+      23 responses</strong> across
+      GPT, Gemini and Claude &mdash; far deeper sampling than the other two views, but on a
+      <strong>monthly</strong> cadence (data as of 2026-10-26). This tab reports what the
+      models <em>actually return</em>: competitors outside the standing set are listed, not
+      filtered out.</div>
+
+    <div class="chart-block">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">Mention rate by prompt
+            <span class="src src-sys">Visby.ai</span></div>
+            <div class="chart-sub">Share of responses naming each institution &mdash; as of
+              2026-10-26</div></div>
+        </div>
+        <div class="chart-wrap tall"><canvas id="visbyChart"></canvas></div>
+      </div>
+    </div>
+
+    <p class="section-label">Prompt resolution &mdash; SMC 186/227
+      overall (81.9%)</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th>Prompt</th><th>Funnel</th>
+        <th class="num">SMC</th><th class="num">SCC</th><th class="num">USC Upstate</th>
+        <th class="num">SMC avg position</th><th>Also returned</th></tr></thead>
+        <tbody>
+          <tr><td>How to apply to spartanburg methodist college</td><td>Middle</td>
+            <td class="num pct-high">23/23</td><td class="num pct-zero">0/23</td><td class="num pct-zero">0/23</td>
+            <td class="num">1.0</td>
+            <td class="disc">Common App, FAFSA, Duolingo, TOEFL</td></tr>
+          <tr><td>small colleges near spartanburg sc</td><td>Top</td>
+            <td class="num pct-high">23/23</td><td class="num pct-mid">15/23</td><td class="num pct-mid">15/23</td>
+            <td class="num">2.9</td>
+            <td class="disc">Wofford College, Converse University, Sherman College of Chiropractic, Limestone University</td></tr>
+          <tr><td>spartanburg methodist college ranking</td><td>Top</td>
+            <td class="num pct-high">23/23</td><td class="num pct-low">1/23</td><td class="num pct-low">4/23</td>
+            <td class="num">1.2</td>
+            <td class="disc">College Factual, Niche, Community College Review, Research.com</td></tr>
+          <tr><td>compare spartanburg methodist vs spartanburg community college</td><td>Top</td>
+            <td class="num pct-high">22/22</td><td class="num pct-high">21/22</td><td class="num pct-zero">0/22</td>
+            <td class="num">1.0</td>
+            <td class="disc">Clemson, USC, Common App, Saint Mary's College of California</td></tr>
+          <tr><td>how much does spartanburg methodist college cost</td><td>Top</td>
+            <td class="num pct-high">23/23</td><td class="num pct-zero">0/23</td><td class="num pct-zero">0/23</td>
+            <td class="num">1.0</td>
+            <td class="disc">CollegeSimply, Niche, College Board, Research.com</td></tr>
+          <tr><td>Spartanburg methodist college reviews</td><td>Top</td>
+            <td class="num pct-high">23/23</td><td class="num pct-low">1/23</td><td class="num pct-low">1/23</td>
+            <td class="num">1.0</td>
+            <td class="disc">Niche, Glassdoor, Appily, Unigo</td></tr>
+          <tr><td>colleges near me spartanburg</td><td>Top</td>
+            <td class="num pct-high">21/23</td><td class="num pct-high">22/23</td><td class="num pct-high">23/23</td>
+            <td class="num">4.5</td>
+            <td class="disc">Wofford College, Converse University, Sherman College of Chiropractic, Edward Via College of Osteopathic Medicine</td></tr>
+          <tr><td>online degrees in spartanburg south carolina</td><td>Top</td>
+            <td class="num pct-high">18/21</td><td class="num pct-high">21/21</td><td class="num pct-high">21/21</td>
+            <td class="num">2.7</td>
+            <td class="disc">Converse University, Wofford College, Franklin University, USC Palmetto College</td></tr>
+          <tr><td>smc campus life</td><td>Bottom</td>
+            <td class="num pct-mid">7/23</td><td class="num pct-zero">0/23</td><td class="num pct-zero">0/23</td>
+            <td class="num">2.9</td>
+            <td class="disc">Santa Monica College, Southwestern Michigan College, St. Mary's College of Maryland, Big Blue Bus</td></tr>
+          <tr><td>best two year colleges in south carolina</td><td>Top</td>
+            <td class="num pct-low">3/23</td><td class="num pct-mid">15/23</td><td class="num pct-zero">0/23</td>
+            <td class="num">7.3</td>
+            <td class="disc">Trident Technical College, Greenville Technical College, Tri-County Technical College, Midlands Technical College</td></tr></tbody></table>
+      </div>
+      <div class="table-foot">Position is Visby's rank of SMC within the answer (1 = named
+        first). &ldquo;Also returned&rdquo; lists other institutions the models surfaced on
+        that prompt &mdash; this is where undiscovered competitors appear.</div>
+    </div>
+
+    <p class="section-label">Everything else the models returned</p>
+    <div class="table-card">
+      <div class="table-pad">Converse University, Wofford College, Niche, Sherman College of Chiropractic, Greenville Technical College, Santa Monica College, Edward Via College of Osteopathic Medicine, Trident Technical College, Common App, Furman University, College Factual, Tri-County Technical College</div>
+      <div class="table-foot">Institutions appearing alongside or instead of SMC across the
+        tracked prompts. Santa Monica College and Southwestern Michigan College show up on
+        "smc" queries &mdash; a brand-collision problem, not a competitor problem.</div>
+    </div>
+
+  </div>
+
+  <div class="panel" id="t3">
+    <p class="section-label">Moz Pro &mdash; AI Visibility as of 2026-11-16</p>
+    
+    <div class="info-bar">Moz measures a <strong>different prompt set on a different
+      cadence</strong> (weekly, 74 prompts, sampled once) than the
+      DataForSEO stack in tab 1. Divergence between the two is expected and is not evidence
+      that either is wrong &mdash; read Moz for <em>direction and competitor mix</em>, read
+      tab 1 for <em>our rate with sample size</em>.</div>
+
+    <div class="chart-block">
+      <div class="chart-card">
+        <div class="chart-head">
+          <div><div class="chart-title">Brand mention rate by engine
+            <span class="src src-moz">Moz Pro</span></div>
+            <div class="chart-sub">Share of Moz's 74 tracked prompts where
+              each institution is named &mdash; as of 2026-11-16</div></div>
+        </div>
+        <div class="chart-wrap"><canvas id="mozChart"></canvas></div>
+      </div>
+      <div class="table-card attached">
+        <div class="table-scroll">
+        <table><thead><tr><th>Engine</th><th class="num">SMC</th><th class="num">SCC</th>
+          <th class="num">USC Upstate</th><th class="num">SMC first</th>
+          <th class="num">Avg position</th></tr></thead>
+          <tbody>
+          <tr><td>ChatGPT</td>
+            <td class="num pct-mid">48.6%</td>
+            <td class="num">45.9%</td><td class="num">25.7%</td>
+            <td class="num">33.8%</td>
+            <td class="num">22.8%</td></tr>
+          <tr><td>Gemini</td>
+            <td class="num pct-mid">59.5%</td>
+            <td class="num">44.6%</td><td class="num">25.7%</td>
+            <td class="num">32.4%</td>
+            <td class="num">20.7%</td></tr>
+          <tr><td>Google AI Mode</td>
+            <td class="num pct-mid">47.3%</td>
+            <td class="num">44.6%</td><td class="num">29.7%</td>
+            <td class="num">33.8%</td>
+            <td class="num">15.5%</td></tr></tbody></table>
+        </div>
+        <div class="table-foot">Average position is % into the response &mdash; lower is
+          better.</div>
+      </div>
+    </div>
+
+    <p class="section-label">Margin over each competitor</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th>Engine</th><th class="num">SMC &minus; SCC</th>
+        <th class="num">SMC &minus; USC Upstate</th><th>Read</th></tr></thead>
+        <tbody>
+          <tr><td>ChatGPT</td>
+            <td class="num"><span class="pct-mid">+2.7</span></td>
+            <td class="num"><span class="pct-high">+22.9</span></td></tr>
+          <tr><td>Gemini</td>
+            <td class="num"><span class="pct-high">+14.9</span></td>
+            <td class="num"><span class="pct-high">+33.8</span></td></tr>
+          <tr><td>Google AI Mode</td>
+            <td class="num"><span class="pct-mid">+2.7</span></td>
+            <td class="num"><span class="pct-high">+17.6</span></td></tr></tbody></table>
+      </div>
+      <div class="table-foot">Percentage-point gaps. SMC leads on every engine, but two of
+        three engines put the SCC gap inside 3 points &mdash; SCC is a live threat in AI answers
+        in a way it is not in paid search, where its tuition-free offer competes on price.</div>
+    </div>
+
+    <p class="section-label">Sentiment &mdash; how the models describe each school</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th>Engine</th><th class="num">SMC score</th><th class="num">Positive</th>
+        <th class="num">Neutral</th><th class="num">Negative</th><th class="num">Mentions</th>
+        <th class="num">% positive</th></tr></thead>
+        <tbody>
+          <tr><td>ChatGPT</td><td class="num">54</td>
+            <td class="num">12 positive</td><td class="num">138 neutral</td>
+            <td class="num pct-high">1 negative</td>
+            <td class="num">151</td>
+            <td class="num">7.9%</td></tr>
+          <tr><td>Gemini</td><td class="num">58</td>
+            <td class="num">23 positive</td><td class="num">116 neutral</td>
+            <td class="num ">0 negative</td>
+            <td class="num">139</td>
+            <td class="num">16.5%</td></tr>
+          <tr><td>Google AI Mode</td><td class="num">54</td>
+            <td class="num">12 positive</td><td class="num">121 neutral</td>
+            <td class="num pct-high">2 negative</td>
+            <td class="num">135</td>
+            <td class="num">8.9%</td></tr></tbody></table>
+      </div>
+      <div class="table-foot">Score is Moz's 0&ndash;100 index (50 = neutral mix), not a
+        percentage. All three engines land in "Mixed": the models are accurate about SMC but
+        rarely enthusiastic. Negative mentions are near-zero &mdash; this is a
+        <em>differentiation</em> problem, not a reputation problem.</div>
+    </div>
+
+    <p class="section-label">Citation profile &mdash; who the models source</p>
+    <div class="table-card">
+      <div class="table-scroll">
+      <table><thead><tr><th>Engine</th><th class="num">Total citations</th>
+        <th class="num">Domains</th>
+        <th class="num">Bare domain</th><th class="num">Incl. subdomains</th>
+        <th class="num">% own</th>
+        <th class="num">Avg DA*</th><th class="num">Avg spam*</th></tr></thead>
+        <tbody>
+          <tr><td>ChatGPT</td><td class="num">239</td>
+            <td class="num">61</td>
+            <td class="num">22</td>
+            <td class="num">24</td>
+            <td class="num pct-low">9.2%</td>
+            <td class="num">55</td>
+            <td class="num">4</td></tr>
+          <tr><td>Gemini</td><td class="num">6</td>
+            <td class="num">5</td>
+            <td class="num">1</td>
+            <td class="num">2</td>
+            <td class="num pct-low">16.7%</td>
+            <td class="num">63</td>
+            <td class="num">8</td></tr>
+          <tr><td>Google AI Mode</td><td class="num">186</td>
+            <td class="num">50</td>
+            <td class="num">24</td>
+            <td class="num">24</td>
+            <td class="num pct-low">12.9%</td>
+            <td class="num">65</td>
+            <td class="num">4</td></tr></tbody></table>
+      </div>
+      <div class="table-foot">Citation counts are parsed from the Moz CSV export.
+        &ldquo;Bare domain&rdquo; is what Moz labels <em>Your Domain Cited</em> and counts only
+        smcsc.edu/www.smcsc.edu &mdash; subdomains like connect. and makebigmoves. are excluded
+        there but counted in the next column, which is the truer measure of our footprint.
+        *Avg DA and spam are means of the per-domain values in the export, not Moz's own
+        dashboard average; the two differ and Moz's is not reproducible from the CSV.
+        Gemini barely cites at all
+        (6 citations across 74 prompts)
+        &mdash; treat its citation figures as thin. ChatGPT and AI Mode are the two that matter.</div>
+    </div>
+
+  </div>
+</main>
 
 <footer>
-  SMC Digital Marketing &middot; AI Intelligence Report &middot; Week of Nov 9, 2026
-  &middot; Source: Moz AI Visibility, exported 2026-11-09
-  &middot; 3 engines, 74 questions, 222 answers
-  &middot; smc-marketing.github.io/smc-ai-intelligence
+  Generated 2026-11-16T20:34:30 UTC &middot; run 2026-11-16T14:01:03 UTC<br>
+  Threshold discipline: every figure is "named in X of N responses under this configuration."<br>
+  Two vendors measuring the same brand will disagree and neither is lying &mdash; different
+  surfaces, prompts, and sample sizes.
 </footer>
-</main>
 <script>
-(function(){
-  const C = {"engines": ["ChatGPT", "Gemini", "Google AI Mode"], "mentions_now": [37, 44, 32], "mentions_prev": [36, 44, 31], "cites": [213, 6, 201], "colors": ["#2F80ED", "#F2C94C", "#F2994A"], "miss_split": [14, 16], "comp_labels": ["Spartanburg Community College", "USC Upstate"], "comp_all": [98, 62], "comp_alone": [53, 20]};
-  Chart.defaults.font.family = "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
-  Chart.defaults.font.size = 11;
-  Chart.defaults.color = "#6B7280";
-  const grid = {color:"#E5E7EB", drawBorder:false};
-
-  // print the value on every bar — the team should not have to eyeball heights
-  const valueLabels = {
-    id:'valueLabels',
-    afterDatasetsDraw(chart){
-      const {ctx} = chart;
-      chart.data.datasets.forEach((ds, di) => {
-        const meta = chart.getDatasetMeta(di);
-        if (meta.hidden) return;
-        meta.data.forEach((bar, i) => {
-          const v = ds.data[i];
-          if (v === null || v === undefined) return;
-          ctx.save();
-          ctx.fillStyle = '#111827';
-          ctx.font = '600 11px -apple-system,BlinkMacSystemFont,sans-serif';
-          const horiz = chart.options.indexAxis === 'y';
-          ctx.textAlign = horiz ? 'left' : 'center';
-          ctx.textBaseline = horiz ? 'middle' : 'bottom';
-          if (horiz) ctx.fillText(v, bar.x + 6, bar.y);
-          else ctx.fillText(v, bar.x, bar.y - 4);
-          ctx.restore();
-        });
-      });
-    }
+const gridColor = '#f1efe8';
+new Chart(document.getElementById('h2hChart'),{
+  type:'bar',
+  data:{"labels": ["chatgpt", "claude", "gemini"], "datasets": [{"label": "Spartanburg Methodist College", "data": [78.6, 78.6, 68.3], "backgroundColor": "#2a78d6", "borderRadius": 4}, {"label": "Spartanburg Community College", "data": [21.4, 28.6, 29.3], "backgroundColor": "#eb6834", "borderRadius": 4}, {"label": "USC Upstate", "data": [33.3, 28.6, 31.7], "backgroundColor": "#eda100", "borderRadius": 4}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:12,boxHeight:12,usePointStyle:true,
+      pointStyle:'rect',font:{size:11,family:'-apple-system,BlinkMacSystemFont,sans-serif'}}},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}}},
+    scales:{y:{beginAtZero:true,max:100,ticks:{font:{size:11},callback:v=>v+'%'},
+        grid:{color:gridColor},border:{display:false}},
+      x:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+new Chart(document.getElementById('histChart'),{
+  type:'line',
+  data:{"labels": ["2026-10-27", "2026-11-02", "2026-11-09", "2026-11-13", "2026-11-16"], "datasets": [{"label": "chatgpt", "data": [81.8, 81.8, 81.8, null, 78.6], "borderColor": "#2a78d6", "backgroundColor": "#2a78d6", "tension": 0.3, "pointRadius": 3}, {"label": "gemini", "data": [81.3, 81.3, 81.8, null, 68.3], "borderColor": "#eda100", "backgroundColor": "#eda100", "tension": 0.3, "pointRadius": 3}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:12,usePointStyle:true,pointStyle:'line',
+      font:{size:11}}}},
+    scales:{y:{beginAtZero:true,max:100,ticks:{font:{size:11},callback:v=>v+'%'},
+        grid:{color:gridColor},border:{display:false}},
+      x:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+const moz = {"labels": ["ChatGPT", "Gemini", "Google AI Mode"], "datasets": [{"label": "Spartanburg Methodist College", "data": [48.6, 59.5, 47.3], "backgroundColor": "#2a78d6", "borderRadius": 4}, {"label": "Spartanburg Community College", "data": [45.9, 44.6, 44.6], "backgroundColor": "#eb6834", "borderRadius": 4}, {"label": "USC Upstate", "data": [25.7, 25.7, 29.7], "backgroundColor": "#eda100", "borderRadius": 4}]};
+if (moz.labels.length) {
+new Chart(document.getElementById('mozChart'),{
+  type:'bar', data:moz,
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:12,boxHeight:12,usePointStyle:true,
+      pointStyle:'rect',font:{size:11}}},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(1)+'%'}}},
+    scales:{y:{beginAtZero:true,max:100,ticks:{font:{size:11},callback:v=>v+'%'},
+        grid:{color:gridColor},border:{display:false}},
+      x:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+}
+const mg = [{"date": "2025-11-19", "score": 11.79}, {"date": "2025-11-25", "score": 0}, {"date": "2025-12-02", "score": 0}, {"date": "2025-12-09", "score": 0}, {"date": "2025-12-16", "score": 13.56}, {"date": "2025-12-23", "score": 0}, {"date": "2025-12-30", "score": 0}, {"date": "2026-01-06", "score": 0}, {"date": "2026-01-13", "score": 0}, {"date": "2026-01-20", "score": 0}, {"date": "2026-01-27", "score": 0}, {"date": "2026-02-03", "score": 0}, {"date": "2026-02-10", "score": 12.67}, {"date": "2026-02-17", "score": 0}, {"date": "2026-02-24", "score": 11.79}, {"date": "2026-03-03", "score": 0}, {"date": "2026-03-10", "score": 12.08}, {"date": "2026-03-17", "score": 11.05}, {"date": "2026-03-24", "score": 0}, {"date": "2026-03-31", "score": 0}, {"date": "2026-04-07", "score": 0}, {"date": "2026-04-14", "score": 0}, {"date": "2026-04-21", "score": 11.79}, {"date": "2026-04-28", "score": 14.29}, {"date": "2026-05-05", "score": 14.29}, {"date": "2026-05-12", "score": 25.64}, {"date": "2026-05-19", "score": 0}, {"date": "2026-05-26", "score": 11.64}, {"date": "2026-06-02", "score": 8.84}, {"date": "2026-06-09", "score": 8.84}, {"date": "2026-06-16", "score": 8.4}, {"date": "2026-06-23", "score": 0}, {"date": "2026-06-30", "score": 0}, {"date": "2026-07-07", "score": 1.98}, {"date": "2026-07-14", "score": 0}, {"date": "2026-07-21", "score": 0.54}, {"date": "2026-07-28", "score": 0}, {"date": "2026-08-04", "score": 0}, {"date": "2026-08-11", "score": 0}, {"date": "2026-08-18", "score": 8.84}, {"date": "2026-08-25", "score": 7.81}, {"date": "2026-09-01", "score": 8.84}, {"date": "2026-09-08", "score": 16.06}, {"date": "2026-09-15", "score": 0}, {"date": "2026-09-22", "score": 0}, {"date": "2026-09-29", "score": 13.41}, {"date": "2026-10-06", "score": 14.15}, {"date": "2026-10-13", "score": 3.24}, {"date": "2026-10-20", "score": 13.71}, {"date": "2026-10-27", "score": 0}, {"date": "2026-11-03", "score": 0}, {"date": "2026-11-10", "score": 0}];
+if (mg.length) {
+new Chart(document.getElementById('mgChart'),{
+  type:'line',
+  data:{labels:mg.map(x=>x.date),datasets:[{label:'SMC visibility score (unbranded prompts)',
+    data:mg.map(x=>x.score),borderColor:'#4a2d8f',backgroundColor:'rgba(74,45,143,0.12)',
+    fill:true,tension:0.25,pointRadius:2,pointHoverRadius:5}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},
+      tooltip:{callbacks:{label:c=>'score '+c.parsed.y.toFixed(1)}}},
+    scales:{y:{beginAtZero:true,max:40,ticks:{font:{size:11}},
+        grid:{color:gridColor},border:{display:false}},
+      x:{grid:{display:false},ticks:{font:{size:9},maxRotation:60,autoSkip:true,maxTicksLimit:14}}}}
+});
+}
+const visby = {"labels": ["online degrees in spartanburg south carolina", "smc campus life", "How to apply to spartanburg methodist college", "colleges near me spartanburg", "best two year colleges in south carolina", "small colleges near spartanburg sc", "spartanburg methodist college ranking", "compare spartanburg methodist vs spartanburg community college", "how much does spartanburg methodist college cost", "Spartanburg methodist college reviews"], "datasets": [{"label": "SMC", "data": [85.7, 30.4, 100.0, 91.3, 13.0, 100.0, 100.0, 100.0, 100.0, 100.0], "backgroundColor": "#2a78d6", "borderRadius": 3}, {"label": "SCC", "data": [100.0, 0.0, 0.0, 95.7, 65.2, 65.2, 4.3, 95.5, 0.0, 4.3], "backgroundColor": "#eb6834", "borderRadius": 3}, {"label": "USC Upstate", "data": [100.0, 0.0, 0.0, 100.0, 0.0, 65.2, 17.4, 0.0, 0.0, 4.3], "backgroundColor": "#eda100", "borderRadius": 3}]};
+if (visby.labels.length) {
+new Chart(document.getElementById('visbyChart'),{
+  type:'bar', data:visby,
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:12,boxHeight:12,usePointStyle:true,
+      pointStyle:'rect',font:{size:11}}},
+      tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.x.toFixed(1)+'%'}}},
+    scales:{x:{beginAtZero:true,max:100,ticks:{font:{size:11},callback:v=>v+'%'},
+        grid:{color:gridColor},border:{display:false}},
+      y:{grid:{display:false},ticks:{font:{size:10}}}}}
+});
+}
+const thief = {"labels": ["North Greenville University", "Spartanburg Community College", "Anderson University", "Greenville Technical College", "USC Upstate", "Clemson University", "Furman University", "Limestone University", "Trident Technical College", "Wofford College"], "data": [12, 12, 11, 11, 11, 10, 8, 6, 6, 6]};
+new Chart(document.getElementById('thiefChart'),{
+  type:'bar',
+  data:{labels:thief.labels,datasets:[{label:'SMC-absent responses naming this entity',
+    data:thief.data,backgroundColor:'#eb6834',borderRadius:4}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{x:{beginAtZero:true,title:{display:true,text:'count',font:{size:11}},
+        grid:{color:gridColor},border:{display:false},ticks:{font:{size:11}}},
+      y:{grid:{display:false},ticks:{font:{size:11}}}}}
+});
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById(t.dataset.tab).classList.add('on');
   };
-
-  Chart.register(valueLabels);
-
-  new Chart(document.getElementById('cMentions'), {
-    type:'bar',
-    data:{ labels:C.engines, datasets:[
-      {label:'This week', data:C.mentions_now, backgroundColor:C.colors, borderRadius:5, maxBarThickness:64},
-      {label:'Last week', data:C.mentions_prev, backgroundColor:'#E5E7EB', borderRadius:5, maxBarThickness:64}
-    ]},
-    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12}}},
-      scales:{y:{beginAtZero:true, grid, ticks:{stepSize:10}}, x:{grid:{display:false}}}}
-  });
-
-  new Chart(document.getElementById('cCites'), {
-    type:'bar',
-    data:{ labels:C.engines, datasets:[{label:'Links to smcsc.edu', data:C.cites,
-      backgroundColor:'#2F80ED', borderRadius:5, maxBarThickness:64}]},
-    options:{responsive:true, maintainAspectRatio:false, indexAxis:'y',
-      plugins:{legend:{display:false}},
-      scales:{x:{beginAtZero:true, grid}, y:{grid:{display:false}}}}
-  });
-
-  new Chart(document.getElementById('cMiss'), {
-    type:'doughnut',
-    data:{ labels:['Ours to win ('+C.miss_split[0]+')','Competitor-branded ('+C.miss_split[1]+')'],
-      datasets:[{data:C.miss_split, backgroundColor:['#34A853','#E5E7EB'], borderWidth:0}]},
-    options:{responsive:true, maintainAspectRatio:false, cutout:'58%',
-      plugins:{valueLabels:false, legend:{position:'bottom',labels:{boxWidth:10,padding:14}}}}
-  });
-
-  new Chart(document.getElementById('cComp'), {
-    type:'bar',
-    data:{ labels:C.comp_labels, datasets:[
-      {label:'All answers', data:C.comp_all, backgroundColor:'#E5E7EB', borderRadius:5, maxBarThickness:52},
-      {label:'When SMC is absent', data:C.comp_alone, backgroundColor:'#F2994A', borderRadius:5, maxBarThickness:52}
-    ]},
-    options:{responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{position:'bottom',labels:{boxWidth:10,padding:12}}},
-      scales:{y:{beginAtZero:true, grid}, x:{grid:{display:false}}}}
-  });
-})();
+});
 </script>
-</body>
-</html>
+</body></html>
